@@ -1,0 +1,22 @@
+{
+  "name": "@vessent/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && mkdir -p dist/blockchain/abis && cp src/blockchain/abis/*.json dist/blockchain/abis/",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@vessent/shared": "workspace:*",
+    "@vessent/db": "workspace:*",
+    "ethers": "^6.13.4"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
